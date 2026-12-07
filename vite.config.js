@@ -5,4 +5,4 @@ import { defineConfig } from "vite";
 // (avec les deux « / »). Une valeur incorrecte donne une page blanche en production.
 export default defineConfig({
   base: "/Arthurrmande/Aframe/", // remplacez <REPO_NAME> par le nom exact de votre dépôt
-});
+}); 
