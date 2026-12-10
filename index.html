@@ -12,7 +12,7 @@
       <!-- Cube de 1 m de côté posé sur le sol (y = 0.5, la moitié de sa hauteur) et éloigné de 4 mètres de la caméra -->
 
       <a-assets timeout="10000">
-        <a-asset-item id="old_tv-glb" src="models/old_tv.glb"></a-asset-item>
+        <a-asset-item id="pile_tv-glb" src="models/pile_tv.glb"></a-asset-item>
         <a-assets-item id="bibliotheque_convexe" src="models/bibliotheque_convexe.glb"></a-asset-item>
       </a-assets>
 
@@ -41,32 +41,11 @@
 
         </a-entity>
   
-        <a-entity position="0 0 -4">
+        <a-entity position="0 0 0">
   
-            <!-- FACE AVANT -->
-            <a-gltf-model src="#old_tv-glb"
+          <a-gltf-model src="#pile_tv-glb"
                 position="4 0.500 -5"
-                rotation="0 180 0">
-            </a-gltf-model>
-  
-            <a-gltf-model src="#old_tv-glb"
-                position="2 0.500 -5"
-                rotation="0 180 0">
-            </a-gltf-model>
-  
-            <a-gltf-model src="#old_tv-glb"
-                position="0 0.500 -5"
-                rotation="0 180 0">
-            </a-gltf-model>
-  
-            <a-gltf-model src="#old_tv-glb"
-                position="-2 0.500 -5"
-                rotation="0 180 0">
-            </a-gltf-model>
-  
-            <a-gltf-model src="#old_tv-glb"
-                position="-4 0.500 -5"
-                rotation="0 180 0">
+                rotation="0 0 0">
             </a-gltf-model>
   
         </a-entity>
