@@ -1,6 +1,7 @@
 // src/main.js
 import AFRAME from "aframe";
 import "./style.css";
+import 'aframe-extras';
 
 const THREE = AFRAME.THREE; // à utiliser dans vos composants
 
