@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
   <head>
@@ -6,7 +7,10 @@
     <title>TD A-Frame</title>
     <script type="module" src="/src/main.js"></script>
   </head>
+
   <body>
+
+    <!-- Ecran d'accueil -->
 
     <div id="ecran-entree">
       <p>METTEZ UN CASQUE AUDIO</p>
@@ -14,7 +18,15 @@
     </div>
 
 
-    <a-scene background="color: #008575" fog="type: exponential; color: #008575; density: 0.2" >
+    <!-- Scene -->
+
+    <a-scene
+      background="color: #008575"
+      fog="type: exponential; color: #008575; density: 0.12"
+      shadow="type: pcfsoft">
+
+
+      <!-- Camera et visiteur -->
 
       <a-entity id="rig" position="0 0 0">
 
@@ -38,20 +50,60 @@
 
       </a-entity>
 
+
+      <!-- Assets -->
+
       <a-assets timeout="10000">
+
+        <!-- Installation centrale -->
+
         <a-asset-item id="pile_tv-glb" src="models/pile_tv.glb"></a-asset-item>
-        <a-assets-item id="bibliotheque_convexe" src="models/bibliotheque_convexe.glb"></a-asset-item>
+        <a-asset-item id="bibliotheque_convexe" src="models/bibliotheque_convexe.glb"></a-asset-item>
+
+        <!-- Fauteuils -->
+
+        <a-asset-item id="fauteuil_bas" src="models/fauteuil_bas.glb"></a-asset-item>
+        <a-asset-item id="fauteuil_enveloppant" src="models/fauteuil_enveloppant.glb"></a-asset-item>
+        <a-asset-item id="fauteuil_lecture" src="models/fauteuil_lecture.glb"></a-asset-item>
+
+        <!-- Plantes -->
+
+        <a-asset-item id="grande_plante" src="models/grande_plante.glb"></a-asset-item>
+        <a-asset-item id="petite_plante" src="models/petite_plante.glb"></a-asset-item>
+        <a-asset-item id="plante_retombante" src="models/plante_retombante.glb"></a-asset-item>
+
+        <!-- Lampes -->
+
+        <a-asset-item id="lampadaire_lecture" src="models/lampadaire_lecture.glb"></a-asset-item>
+        <a-asset-item id="lampe_champignon" src="models/lampe_champignon.glb"></a-asset-item>
+        <a-asset-item id="lampe_chevet" src="models/lampe_chevet.glb"></a-asset-item>
+
+        <!-- Mobilier -->
+
+        <a-asset-item id="table_appoint" src="models/table_appoint.glb"></a-asset-item>
+        <a-asset-item id="table_basse" src="models/table_basse.glb"></a-asset-item>
+        <a-asset-item id="livres_empiles" src="models/livres_empiles.glb"></a-asset-item>
+
+        <!-- Audio -->
 
         <audio id="tv-audio" src="sounds/tv_audio.mp3" preload="auto"></audio>
+
       </a-assets>
 
-      <a-entity position="0 0 -5">
-        
-        <!-- Bibliothèques -->
-        <a-entity position="0 0 -1.630"
-          proximite="distance: 4">
 
-          <!-- Bibliothèque avant droite -->
+      <!-- INSTALLATION CENTRALE -->
+
+      <a-entity position="0 0 -5">
+
+        <!-- Bibliotheques -->
+
+        <a-entity
+          position="0 0 -1.630"
+          proximite="distance: 5">
+
+
+          <!-- Bibliotheque avant droite -->
+
           <a-gltf-model
             class="bibliotheque"
             src="#bibliotheque_convexe"
@@ -60,7 +112,7 @@
             shadow="cast: true; receive: false"
 
             animation__ouvrir="property: position;
-              to: 3.130 0 3.170;
+              to: 2.330 0 2.370;
               dur: 3000;
               easing: easeInOutSine;
               startEvents: ouvrir;
@@ -72,10 +124,12 @@
               easing: easeInOutSine;
               startEvents: fermer;
               pauseEvents: ouvrir">
+
           </a-gltf-model>
 
 
-          <!-- Bibliothèque avant gauche -->
+          <!-- Bibliotheque avant gauche -->
+
           <a-gltf-model
             class="bibliotheque"
             src="#bibliotheque_convexe"
@@ -84,7 +138,7 @@
             shadow="cast: true; receive: false"
 
             animation__ouvrir="property: position;
-              to: -3.210 0 3.170;
+              to: -2.410 0 2.370;
               dur: 3000;
               easing: easeInOutSine;
               startEvents: ouvrir;
@@ -96,10 +150,12 @@
               easing: easeInOutSine;
               startEvents: fermer;
               pauseEvents: ouvrir">
+
           </a-gltf-model>
 
 
-          <!-- Bibliothèque arrière droite -->
+          <!-- Bibliotheque arriere droite -->
+
           <a-gltf-model
             class="bibliotheque"
             src="#bibliotheque_convexe"
@@ -108,7 +164,7 @@
             shadow="cast: true; receive: false"
 
             animation__ouvrir="property: position;
-              to: 3.130 0 -3.170;
+              to: 2.330 0 -2.370;
               dur: 3000;
               easing: easeInOutSine;
               startEvents: ouvrir;
@@ -120,10 +176,12 @@
               easing: easeInOutSine;
               startEvents: fermer;
               pauseEvents: ouvrir">
+
           </a-gltf-model>
 
 
-          <!-- Bibliothèque arrière gauche -->
+          <!-- Bibliotheque arriere gauche -->
+
           <a-gltf-model
             class="bibliotheque"
             src="#bibliotheque_convexe"
@@ -132,7 +190,7 @@
             shadow="cast: true; receive: false"
 
             animation__ouvrir="property: position;
-              to: -3.200 0 -3.170;
+              to: -2.400 0 -2.370;
               dur: 3000;
               easing: easeInOutSine;
               startEvents: ouvrir;
@@ -144,81 +202,287 @@
               easing: easeInOutSine;
               startEvents: fermer;
               pauseEvents: ouvrir">
+
           </a-gltf-model>
 
         </a-entity>
-        
-        <!-- Pile de tv -->
+
+
+        <!-- PILE DE TELEVISIONS -->
+
         <a-entity position="0 0 0">
-  
-          <a-gltf-model src="#pile_tv-glb"
-                position="-0.030 0 -1.648"
-                rotation="0 0 0"
-                scale="0.5 0.5 0.5" 
-                crt-power
-                sound="src: #tv-audio;
-                      autoplay: true;
-                      loop: true;
-                      positional: true;
-                      volume: 0.2;
-                      refDistance: 1.5;
-                      rolloffFactor: 1.5">
 
-                      <!-- Lumières -->
-                      <a-entity
-                          position="0 1 0"
-                          light="type: point;
-                                color: #00FFEE;
-                                intensity: 5;
-                                distance: 8;
-                                decay: 2;
-                                castShadow: true">
-                      </a-entity>
+          <a-gltf-model
+            id="pile-tv"
+            src="#pile_tv-glb"
+            position="-0.030 0 -1.648"
+            rotation="0 0 0"
+            scale="0.5 0.5 0.5"
+            crt-power
 
-                      <a-entity
-                          position="0 3 0"
-                          light="type: point;
-                                color: #00FFEE;
-                                intensity: 7;
-                                distance: 8;
-                                decay: 2;
-                                castShadow: true">
-                      </a-entity>
+            animation__rotation="property: rotation;
+              to: 0 360 0;
+              dur: 30000;
+              easing: linear;
+              loop: true;
+              startEvents: ouvrir;
+              pauseEvents: fermer"
 
-                      <a-entity
-                          position="0 5 0"
-                          light="type: point;
-                                color: #00FFEE;
-                                intensity: 5;
-                                distance: 8;
-                                decay: 2;
-                                castShadow: true">
-                      </a-entity>
-            </a-gltf-model>
-  
+            sound="src: #tv-audio;
+              autoplay: true;
+              loop: true;
+              positional: true;
+              volume: 0.2;
+              refDistance: 1.5;
+              rolloffFactor: 1.5">
+
+
+            <!-- Lumiere basse -->
+
+            <a-entity
+              position="0 1 0"
+              light="type: point;
+                color: #00FFEE;
+                intensity: 5;
+                distance: 8;
+                decay: 2;
+                castShadow: true">
+            </a-entity>
+
+
+            <!-- Lumiere centrale -->
+
+            <a-entity
+              position="0 3 0"
+              light="type: point;
+                color: #00FFEE;
+                intensity: 7;
+                distance: 8;
+                decay: 2;
+                castShadow: true">
+            </a-entity>
+
+
+            <!-- Lumiere haute -->
+
+            <a-entity
+              position="0 5 0"
+              light="type: point;
+                color: #00FFEE;
+                intensity: 5;
+                distance: 8;
+                decay: 2;
+                castShadow: true">
+            </a-entity>
+
+          </a-gltf-model>
+
         </a-entity>
 
       </a-entity>
 
 
-      <!-- Sol et plafond -->
+      <!-- SOL ET PLAFOND -->
+
       <a-plane
         position="0 0 -15"
         rotation="-90 0 0"
         width="100"
         height="100"
-        color="#032D30"
-      ></a-plane>
+        color="#032D30">
+      </a-plane>
 
       <a-plane
         position="0 4 -15"
         rotation="90 0 0"
         width="100"
         height="100"
-        color="#032D30"
-      ></a-plane>
+        color="#032D30">
+      </a-plane>
+
+
+      
+<!-- COIN AVANT GAUCHE -->
+
+<a-entity position="-4.8 0 -3.8" rotation="0 121 0">
+
+  <a-gltf-model
+    src="#fauteuil_enveloppant"
+    position="0 0 0"
+    rotation="0 0 0">
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#table_appoint"
+    position="1.2 0 -0.3">
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#lampe_champignon"
+    position="1.2 0.6 -0.3">
+
+    <a-entity
+      position="0 0.35 0"
+      light="type: point;
+        color: #C5FFE1;
+        intensity: 5;
+        distance: 5;
+        decay: 2">
+    </a-entity>
+
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#grande_plante"
+    position="-1.4 0 -0.8"
+    rotation="0 45 0">
+  </a-gltf-model>
+
+</a-entity>
+
+
+<!-- COIN AVANT DROIT -->
+
+<a-entity position="4.8 0 -3.8" rotation="0 -121 0">
+
+  <a-gltf-model
+    src="#fauteuil_lecture"
+    position="0 0 0">
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#lampadaire_lecture"
+    position="1.2 0 -0.5">
+
+    <a-entity
+      position="0 1.5 0"
+      light="type: point;
+        color: #A0FFE5;
+        intensity: 6;
+        distance: 5;
+        decay: 2">
+    </a-entity>
+
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#table_appoint"
+    position="-1.2 0 -0.3">
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#livres_empiles"
+    position="-1.2 0.6 -0.3"
+    rotation="0 15 0">
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#grande_plante"
+    position="1.8 0 -1">
+  </a-gltf-model>
+
+</a-entity>
+
+
+<!-- COIN FOND GAUCHE -->
+
+<a-entity position="-4.8 0 -10.2" rotation="0 56 0">
+
+  <a-gltf-model
+    src="#fauteuil_bas"
+    position="-0.9 0 0"
+    rotation="0 -10 0">
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#fauteuil_bas"
+    position="0.9 0 0"
+    rotation="0 10 0">
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#table_basse"
+    position="0 0 0.95">
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#livres_empiles"
+    position="-0.3 0.4 0.95"
+    rotation="0 25 0">
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#petite_plante"
+    position="0.4 0.4 0.95">
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#lampadaire_lecture"
+    position="-1.8 0 -0.5">
+
+    <a-entity
+      position="0 1.5 0"
+      light="type: point;
+        color: #C5FFE1;
+        intensity: 6;
+        distance: 5;
+        decay: 2">
+    </a-entity>
+
+  </a-gltf-model>
+
+</a-entity>
+
+
+<!-- COIN FOND DROIT -->
+
+<a-entity position="4.8 0 -10.2" rotation="0 -56 0">
+
+  <a-gltf-model
+    src="#fauteuil_enveloppant"
+    position="0 0 0">
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#table_appoint"
+    position="-1.2 0 -0.3">
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#lampe_chevet"
+    position="-1.2 0.6 -0.3">
+
+    <a-entity
+      position="0 0.35 0"
+      light="type: point;
+        color: #B5F5D0;
+        intensity: 5;
+        distance: 5;
+        decay: 2">
+    </a-entity>
+
+  </a-gltf-model>
+
+  <a-gltf-model
+    src="#grande_plante"
+    position="1.4 0 -0.8">
+  </a-gltf-model>
+
+</a-entity>
+
+
+
+      <!-- LUMIERE AMBIANTE GENERALE -->
+
+      <a-entity
+        light="type: ambient;
+          color: #FFFFFF;
+          intensity: 0.3">
+      </a-entity>
 
 
     </a-scene>
+
   </body>
+
 </html>
