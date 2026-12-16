@@ -36,16 +36,6 @@
           look-controls
           wasd-controls
           position="0 1.6 0">
-
-          <a-entity
-            id="reticule"
-            cursor="fuse: true; fuseTimeout: 1500"
-            raycaster="objects: .cible; far: 2"
-            position="0 0 -1"
-            geometry="primitive: ring; radiusInner: 0.006; radiusOuter: 0.01"
-            material="shader: flat; color: #ffffff">
-          </a-entity>
-
         </a-entity>
 
       </a-entity>
@@ -87,6 +77,7 @@
         <!-- Audio -->
 
         <audio id="tv-audio" src="sounds/tv_audio.mp3" preload="auto"></audio>
+        <audio id="music" src="sounds/music.mp3" preload="auto"></audio>
 
       </a-assets>
 
@@ -96,7 +87,6 @@
       <a-entity position="0 0 -5">
 
         <!-- Bibliotheques -->
-
         <a-entity
           position="0 0 -1.630"
           proximite="distance: 5">
@@ -208,82 +198,93 @@
         </a-entity>
 
 
-        <!-- PILE DE TELEVISIONS -->
+      <!-- PILE DE TELEVISIONS -->
+      <a-entity position="0 0 0">
 
-        <a-entity position="0 0 0">
+        <a-gltf-model
+          id="pile-tv"
+          src="#pile_tv-glb"
+          position="-0.030 -1.8 -1.648"
+          rotation="0 0 0"
+          scale="0.6 0.6 0.6"
+          crt-power
 
-          <a-gltf-model
-            id="pile-tv"
-            src="#pile_tv-glb"
-            position="-0.030 0 -1.648"
-            rotation="0 0 0"
-            scale="0.5 0.5 0.5"
-            crt-power
+          animation__monter="property: position;
+            to: -0.030 0 -1.648;
+            dur: 5000;
+            delay: 3000;
+            easing: easeInOutSine;
+            startEvents: ouvrir;
+            pauseEvents: fermer"
 
-            animation__rotation="property: rotation;
-              to: 0 360 0;
-              dur: 30000;
-              easing: linear;
-              loop: true;
-              startEvents: ouvrir;
-              pauseEvents: fermer"
+          animation__descendre="property: position;
+            to: -0.030 -1.8 -1.648;
+            dur: 5000;
+            easing: easeInOutSine;
+            startEvents: fermer;
+            pauseEvents: ouvrir"
 
-            sound="src: #tv-audio;
-              autoplay: true;
-              loop: true;
-              positional: true;
-              volume: 0.2;
-              refDistance: 1.5;
-              rolloffFactor: 1.5">
+          animation__rotation="property: rotation;
+            from: 0 0 0;
+            to: 0 360 0;
+            dur: 30000;
+            easing: linear;
+            loop: true;
+            startEvents: ouvrir;
+            pauseEvents: fermer"
 
-
-            <!-- Lumiere basse -->
-
-            <a-entity
-              position="0 1 0"
-              light="type: point;
-                color: #00FFEE;
-                intensity: 5;
-                distance: 8;
-                decay: 2;
-                castShadow: true">
-            </a-entity>
-
-
-            <!-- Lumiere centrale -->
-
-            <a-entity
-              position="0 3 0"
-              light="type: point;
-                color: #00FFEE;
-                intensity: 7;
-                distance: 8;
-                decay: 2;
-                castShadow: true">
-            </a-entity>
+          sound="src: #tv-audio;
+            autoplay: true;
+            loop: true;
+            positional: true;
+            volume: 0.3;
+            refDistance: 1;
+            rolloffFactor: 1">
 
 
-            <!-- Lumiere haute -->
+          <!-- Lumiere basse -->
+          <a-entity
+            position="0 1 0"
+            light="type: point;
+              color: #00FFEE;
+              intensity: 5;
+              distance: 8;
+              decay: 2;
+              castShadow: true">
+          </a-entity>
 
-            <a-entity
-              position="0 5 0"
-              light="type: point;
-                color: #00FFEE;
-                intensity: 5;
-                distance: 8;
-                decay: 2;
-                castShadow: true">
-            </a-entity>
 
-          </a-gltf-model>
+          <!-- Lumiere centrale -->
+          <a-entity
+            position="0 3 0"
+            light="type: point;
+              color: #00FFEE;
+              intensity: 7;
+              distance: 8;
+              decay: 2;
+              castShadow: true">
+          </a-entity>
 
-        </a-entity>
+
+          <!-- Lumiere haute -->
+          <a-entity
+            position="0 5 0"
+            light="type: point;
+              color: #00FFEE;
+              intensity: 5;
+              distance: 8;
+              decay: 2;
+              castShadow: true">
+          </a-entity>
+
+        </a-gltf-model>
+
+      </a-entity>
 
       </a-entity>
 
 
       <!-- SOL ET PLAFOND -->
-
       <a-plane
         position="0 0 -15"
         rotation="-90 0 0"
@@ -293,193 +294,194 @@
       </a-plane>
 
       <a-plane
-        position="0 4 -15"
+        position="0 5 -15"
         rotation="90 0 0"
         width="100"
         height="100"
         color="#032D30">
       </a-plane>
 
-
       
-<!-- COIN AVANT GAUCHE -->
+      <!-- COIN AVANT GAUCHE -->
+      <a-entity position="-4.8 0 -3.8" rotation="0 121 0">
 
-<a-entity position="-4.8 0 -3.8" rotation="0 121 0">
+        <a-gltf-model
+          src="#fauteuil_enveloppant"
+          position="0 0 0"
+          rotation="0 0 0">
+        </a-gltf-model>
 
-  <a-gltf-model
-    src="#fauteuil_enveloppant"
-    position="0 0 0"
-    rotation="0 0 0">
-  </a-gltf-model>
+        <a-gltf-model
+          src="#table_appoint"
+          position="1.2 0 -0.3">
+        </a-gltf-model>
 
-  <a-gltf-model
-    src="#table_appoint"
-    position="1.2 0 -0.3">
-  </a-gltf-model>
+        <a-gltf-model
+          src="#lampe_champignon"
+          position="1.2 0.6 -0.3">
 
-  <a-gltf-model
-    src="#lampe_champignon"
-    position="1.2 0.6 -0.3">
+          <a-entity
+            position="0 0.35 0"
+            light="type: point;
+              color: #C5FFE1;
+              intensity: 5;
+              distance: 5;
+              decay: 2">
+          </a-entity>
 
-    <a-entity
-      position="0 0.35 0"
-      light="type: point;
-        color: #C5FFE1;
-        intensity: 5;
-        distance: 5;
-        decay: 2">
-    </a-entity>
+        </a-gltf-model>
 
-  </a-gltf-model>
+        <a-gltf-model
+          src="#grande_plante"
+          position="-1.4 0 -0.8"
+          rotation="0 45 0">
+        </a-gltf-model>
 
-  <a-gltf-model
-    src="#grande_plante"
-    position="-1.4 0 -0.8"
-    rotation="0 45 0">
-  </a-gltf-model>
-
-</a-entity>
-
-
-<!-- COIN AVANT DROIT -->
-
-<a-entity position="4.8 0 -3.8" rotation="0 -121 0">
-
-  <a-gltf-model
-    src="#fauteuil_lecture"
-    position="0 0 0">
-  </a-gltf-model>
-
-  <a-gltf-model
-    src="#lampadaire_lecture"
-    position="1.2 0 -0.5">
-
-    <a-entity
-      position="0 1.5 0"
-      light="type: point;
-        color: #A0FFE5;
-        intensity: 6;
-        distance: 5;
-        decay: 2">
-    </a-entity>
-
-  </a-gltf-model>
-
-  <a-gltf-model
-    src="#table_appoint"
-    position="-1.2 0 -0.3">
-  </a-gltf-model>
-
-  <a-gltf-model
-    src="#livres_empiles"
-    position="-1.2 0.6 -0.3"
-    rotation="0 15 0">
-  </a-gltf-model>
-
-  <a-gltf-model
-    src="#grande_plante"
-    position="1.8 0 -1">
-  </a-gltf-model>
-
-</a-entity>
+      </a-entity>
 
 
-<!-- COIN FOND GAUCHE -->
+      <!-- COIN AVANT DROIT -->
+      <a-entity position="4.8 0 -3.8" rotation="0 -121 0">
 
-<a-entity position="-4.8 0 -10.2" rotation="0 56 0">
+        <a-gltf-model
+          src="#fauteuil_lecture"
+          position="0 0 0">
+        </a-gltf-model>
 
-  <a-gltf-model
-    src="#fauteuil_bas"
-    position="-0.9 0 0"
-    rotation="0 -10 0">
-  </a-gltf-model>
+        <a-gltf-model
+          src="#lampadaire_lecture"
+          position="1.2 0 -0.5">
 
-  <a-gltf-model
-    src="#fauteuil_bas"
-    position="0.9 0 0"
-    rotation="0 10 0">
-  </a-gltf-model>
+          <a-entity
+            position="0 1.5 0"
+            light="type: point;
+              color: #A0FFE5;
+              intensity: 6;
+              distance: 5;
+              decay: 2">
+          </a-entity>
 
-  <a-gltf-model
-    src="#table_basse"
-    position="0 0 0.95">
-  </a-gltf-model>
+        </a-gltf-model>
 
-  <a-gltf-model
-    src="#livres_empiles"
-    position="-0.3 0.4 0.95"
-    rotation="0 25 0">
-  </a-gltf-model>
+        <a-gltf-model
+          src="#table_appoint"
+          position="-1.2 0 -0.3">
+        </a-gltf-model>
 
-  <a-gltf-model
-    src="#petite_plante"
-    position="0.4 0.4 0.95">
-  </a-gltf-model>
+        <a-gltf-model
+          src="#livres_empiles"
+          position="-1.2 0.6 -0.3"
+          rotation="0 15 0">
+        </a-gltf-model>
 
-  <a-gltf-model
-    src="#lampadaire_lecture"
-    position="-1.8 0 -0.5">
+        <a-gltf-model
+          src="#grande_plante"
+          position="1.8 0 -1">
+        </a-gltf-model>
 
-    <a-entity
-      position="0 1.5 0"
-      light="type: point;
-        color: #C5FFE1;
-        intensity: 6;
-        distance: 5;
-        decay: 2">
-    </a-entity>
-
-  </a-gltf-model>
-
-</a-entity>
+      </a-entity>
 
 
-<!-- COIN FOND DROIT -->
+      <!-- COIN FOND GAUCHE -->
+      <a-entity position="-4.8 0 -10.2" rotation="0 56 0">
 
-<a-entity position="4.8 0 -10.2" rotation="0 -56 0">
+        <a-gltf-model
+          src="#fauteuil_bas"
+          position="-0.9 0 0"
+          rotation="0 -10 0">
+        </a-gltf-model>
 
-  <a-gltf-model
-    src="#fauteuil_enveloppant"
-    position="0 0 0">
-  </a-gltf-model>
+        <a-gltf-model
+          src="#fauteuil_bas"
+          position="0.9 0 0"
+          rotation="0 10 0">
+        </a-gltf-model>
 
-  <a-gltf-model
-    src="#table_appoint"
-    position="-1.2 0 -0.3">
-  </a-gltf-model>
+        <a-gltf-model
+          src="#table_basse"
+          position="0 0 0.95">
+        </a-gltf-model>
 
-  <a-gltf-model
-    src="#lampe_chevet"
-    position="-1.2 0.6 -0.3">
+        <a-gltf-model
+          src="#livres_empiles"
+          position="-0.3 0.4 0.95"
+          rotation="0 25 0">
+        </a-gltf-model>
 
-    <a-entity
-      position="0 0.35 0"
-      light="type: point;
-        color: #B5F5D0;
-        intensity: 5;
-        distance: 5;
-        decay: 2">
-    </a-entity>
+        <a-gltf-model
+          src="#petite_plante"
+          position="0.4 0.4 0.95">
+        </a-gltf-model>
 
-  </a-gltf-model>
+        <a-gltf-model
+          src="#lampadaire_lecture"
+          position="-1.8 0 -0.5">
 
-  <a-gltf-model
-    src="#grande_plante"
-    position="1.4 0 -0.8">
-  </a-gltf-model>
+          <a-entity
+            position="0 1.5 0"
+            light="type: point;
+              color: #C5FFE1;
+              intensity: 6;
+              distance: 5;
+              decay: 2">
+          </a-entity>
 
-</a-entity>
+        </a-gltf-model>
 
+      </a-entity>
+
+
+      <!-- COIN FOND DROIT -->
+      <a-entity position="4.8 0 -10.2" rotation="0 -56 0">
+
+        <a-gltf-model
+          src="#fauteuil_enveloppant"
+          position="0 0 0">
+        </a-gltf-model>
+
+        <a-gltf-model
+          src="#table_appoint"
+          position="-1.2 0 -0.3">
+        </a-gltf-model>
+
+        <a-gltf-model
+          src="#lampe_chevet"
+          position="-1.2 0.6 -0.3">
+
+          <a-entity
+            position="0 0.35 0"
+            light="type: point;
+              color: #B5F5D0;
+              intensity: 5;
+              distance: 5;
+              decay: 2">
+          </a-entity>
+
+        </a-gltf-model>
+
+        <a-gltf-model
+          src="#grande_plante"
+          position="1.4 0 -0.8">
+        </a-gltf-model>
+
+      </a-entity>
 
 
       <!-- LUMIERE AMBIANTE GENERALE -->
-
       <a-entity
         light="type: ambient;
           color: #FFFFFF;
           intensity: 0.3">
       </a-entity>
 
+      <!-- MUSIQUE DE FOND GLOBALE -->
+      <a-entity
+        sound="src: #music;
+          autoplay: true;
+          loop: true;
+          positional: false;
+          volume: 0.4">
+      </a-entity>
 
     </a-scene>
 
